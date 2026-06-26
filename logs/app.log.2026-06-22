@@ -1,0 +1,540 @@
+[INFO]-[2026-06-22 00:02:45,795]-[63d01f18]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='查一下扈万泰的信息'
+[INFO]-[2026-06-22 00:02:45,802]-[63d01f18]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:02:46,408]-[63d01f18]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:02:46,410]-[63d01f18]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:02:46,791]-[63d01f18]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.383 seconds.
+[DEBUG]-[2026-06-22 00:02:46,792]-[63d01f18]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:02:47,437]-[63d01f18]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:02:47,438]-[63d01f18]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='查一下扈万泰的信息' entities={'person_name': '扈万泰'} keywords=['扈万泰'] vectors=1维
+[INFO]-[2026-06-22 00:02:48,055]-[63d01f18]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:02:51,262]-[63d01f18]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.95 (耗时 5.5s)
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[unified_engine.py:78]-[AnyIO worker thread]- query: 查一下扈万泰的信息
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:02:51,263]-[63d01f18]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='查一下扈万泰的信息', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:02:51,443]-[63d01f18]-[breadth.py:324]-[AnyIO worker thread]- [召回·关键词] 命中 1 条 (keywords=['扈万泰'])
+[INFO]-[2026-06-22 00:02:51,634]-[63d01f18]-[breadth.py:313]-[AnyIO worker thread]- [召回·全文] 命中 11 条
+[INFO]-[2026-06-22 00:02:52,296]-[63d01f18]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:02:52,305]-[63d01f18]-[breadth.py:332]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[INFO]-[2026-06-22 00:02:52,309]-[63d01f18]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 38 条档案
+[INFO]-[2026-06-22 00:02:52,309]-[63d01f18]-[unified_engine.py:94]-[AnyIO worker thread]- 召回完成: 38 条档案
+[INFO]-[2026-06-22 00:02:52,309]-[63d01f18]-[unified_engine.py:97]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:02:52,309]-[63d01f18]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：38 条档案
+[INFO]-[2026-06-22 00:02:52,310]-[63d01f18]-[rerank.py:81]-[AnyIO worker thread]- ✅ 重排序完成，输入38条，输出38条
+[INFO]-[2026-06-22 00:02:52,310]-[63d01f18]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：38 条档案已排序
+[INFO]-[2026-06-22 00:02:52,310]-[63d01f18]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:02:52,310]-[63d01f18]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：38 条档案（发现维度）
+[INFO]-[2026-06-22 00:02:52,927]-[63d01f18]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[rerank_group.py:267]-[AnyIO worker thread]- LLM 判断: query_type=明确, reasoning=查询指向具体人物“扈万泰”，意图获取其相关档案信息，可视为明确查询。
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[rerank_group.py:268]-[AnyIO worker thread]- 发现 2 个维度
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 1 个维度
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：1 个目标维度
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[rerank_group.py:191]-[AnyIO worker thread]-   - 职务任免: 1 条种子档案
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[unified_engine.py:107]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[unified_engine.py:109]-[AnyIO worker thread]-   - 职务任免: 1 条种子档案
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 职务任免
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[职务任免] 开始深度穷尽
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 1 条
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[职务任免] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[职务任免] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[职务任免] 深度穷尽完成，共1条档案
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[职务任免] 深度穷尽: 种子1 → 穷尽后1 条
+[INFO]-[2026-06-22 00:03:06,484]-[63d01f18]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[职务任免] 去重后: 1 条档案
+[INFO]-[2026-06-22 00:03:07,101]-[63d01f18]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:03:16,383]-[63d01f18]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=扈万泰近期被聘任为什么职务？ answer=110字 sources=5条
+[INFO]-[2026-06-22 00:03:16,383]-[63d01f18]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[职务任免] 漂移完成: 1 条档案
+[INFO]-[2026-06-22 00:03:16,383]-[63d01f18]-[unified_engine.py:117]-[AnyIO worker thread]- 漂移返回: batch_1 - 职务任免 (1条档案)
+[INFO]-[2026-06-22 00:03:16,383]-[63d01f18]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=职务任免 档案=1 sources=5 is_final=True (累计耗时 30.6s)
+[INFO]-[2026-06-22 00:03:16,384]-[63d01f18]-[unified_engine.py:123]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[INFO]-[2026-06-22 00:03:16,384]-[63d01f18]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 30.6s
+[INFO]-[2026-06-22 00:03:16,387]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:08:39,171]-[8d05e035]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='帮我查一下汪兵的资料'
+[INFO]-[2026-06-22 00:08:39,177]-[8d05e035]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:08:39,690]-[8d05e035]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:08:39,692]-[8d05e035]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:08:40,136]-[8d05e035]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.446 seconds.
+[DEBUG]-[2026-06-22 00:08:40,136]-[8d05e035]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:08:41,096]-[8d05e035]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:08:41,097]-[8d05e035]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='帮我查一下汪兵的资料' entities={'person_name': '汪兵'} keywords=['汪兵'] vectors=1维
+[INFO]-[2026-06-22 00:08:41,805]-[8d05e035]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:08:44,599]-[8d05e035]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.98 (耗时 5.4s)
+[INFO]-[2026-06-22 00:08:44,600]-[8d05e035]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:08:44,601]-[8d05e035]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:08:44,601]-[8d05e035]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:08:44,601]-[8d05e035]-[unified_engine.py:78]-[AnyIO worker thread]- query: 帮我查一下汪兵的资料
+[INFO]-[2026-06-22 00:08:44,601]-[8d05e035]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:08:44,601]-[8d05e035]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:08:44,601]-[8d05e035]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='帮我查一下汪兵的资料', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:08:44,748]-[8d05e035]-[breadth.py:324]-[AnyIO worker thread]- [召回·关键词] 命中 0 条 (keywords=['汪兵'])
+[INFO]-[2026-06-22 00:08:45,497]-[8d05e035]-[breadth.py:313]-[AnyIO worker thread]- [召回·全文] 命中 7 条
+[INFO]-[2026-06-22 00:08:46,442]-[8d05e035]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:08:46,501]-[8d05e035]-[breadth.py:332]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[INFO]-[2026-06-22 00:08:46,518]-[8d05e035]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 37 条档案
+[INFO]-[2026-06-22 00:08:46,518]-[8d05e035]-[unified_engine.py:94]-[AnyIO worker thread]- 召回完成: 37 条档案
+[INFO]-[2026-06-22 00:08:46,518]-[8d05e035]-[unified_engine.py:97]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:08:46,518]-[8d05e035]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：37 条档案
+[INFO]-[2026-06-22 00:08:46,520]-[8d05e035]-[rerank.py:81]-[AnyIO worker thread]- ✅ 重排序完成，输入37条，输出37条
+[INFO]-[2026-06-22 00:08:46,520]-[8d05e035]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：37 条档案已排序
+[INFO]-[2026-06-22 00:08:46,520]-[8d05e035]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:08:46,520]-[8d05e035]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：37 条档案（发现维度）
+[INFO]-[2026-06-22 00:08:47,215]-[8d05e035]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[ERROR]-[2026-06-22 00:09:04,443]-[8d05e035]-[rerank_group.py:260]-[AnyIO worker thread]- LLM 返回格式错误: {
+  "query_type": "笼统",
+  "reasoning": "查询'帮我查一下汪兵的资料'中，'汪兵'是明确的人物，但'资料'是泛泛要求，没有指定具体信息点，属于笼统查询。",
+  "dimensions": [
+    {
+      "dimension_id": "dim_1",
+      "dimension_name": "不相关",
+      "descripti
+[WARNING]-[2026-06-22 00:09:04,443]-[8d05e035]-[rerank_group.py:452]-[AnyIO worker thread]- LLM 聚类失败，降级为单一维度
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 1 个维度
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：1 个目标维度
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[rerank_group.py:191]-[AnyIO worker thread]-   - 相关信息: 37 条种子档案
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[unified_engine.py:107]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[unified_engine.py:109]-[AnyIO worker thread]-   - 相关信息: 37 条种子档案
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 相关信息
+[INFO]-[2026-06-22 00:09:04,444]-[8d05e035]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[相关信息] 开始深度穷尽
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 37 条
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[相关信息] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[相关信息] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[相关信息] 深度穷尽完成，共37条档案
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[相关信息] 深度穷尽: 种子37 → 穷尽后37 条
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[相关信息] 去重后: 37 条档案
+[INFO]-[2026-06-22 00:09:04,445]-[8d05e035]-[drift_orchestrator.py:327]-[AnyIO worker thread]- 分批总结: 第1批,20条档案
+[INFO]-[2026-06-22 00:09:05,136]-[8d05e035]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:09:14,453]-[8d05e035]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=汪兵的相关档案资料有哪些？ answer=43字 sources=0条
+[INFO]-[2026-06-22 00:09:14,454]-[8d05e035]-[drift_orchestrator.py:327]-[AnyIO worker thread]- 分批总结: 第2批,17条档案
+[INFO]-[2026-06-22 00:09:15,012]-[8d05e035]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:09:30,386]-[8d05e035]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=汪兵在这些档案中有何相关资料？ answer=84字 sources=4条
+[INFO]-[2026-06-22 00:09:30,387]-[8d05e035]-[drift_orchestrator.py:366]-[AnyIO worker thread]- 合并2个子总结: 过滤后1个有效 最终84字
+[INFO]-[2026-06-22 00:09:30,387]-[8d05e035]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[相关信息] 漂移完成: 37 条档案
+[INFO]-[2026-06-22 00:09:30,387]-[8d05e035]-[unified_engine.py:117]-[AnyIO worker thread]- 漂移返回: batch_1 - 相关信息 (37条档案)
+[INFO]-[2026-06-22 00:09:30,387]-[8d05e035]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=相关信息 档案=37 sources=4 is_final=True (累计耗时 51.2s)
+[INFO]-[2026-06-22 00:09:30,389]-[8d05e035]-[unified_engine.py:123]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[INFO]-[2026-06-22 00:09:30,389]-[8d05e035]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 51.2s
+[INFO]-[2026-06-22 00:09:30,390]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:03,206]-[475512cb]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='帮我查一下汪兵的资料'
+[INFO]-[2026-06-22 00:21:03,213]-[475512cb]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:21:04,029]-[475512cb]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:21:04,030]-[475512cb]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:21:04,471]-[475512cb]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.442 seconds.
+[DEBUG]-[2026-06-22 00:21:04,471]-[475512cb]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:21:05,282]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:05,284]-[475512cb]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='帮我查一下汪兵的资料' entities={'person_name': '汪兵'} keywords=['汪兵'] vectors=1维
+[INFO]-[2026-06-22 00:21:05,978]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:08,977]-[475512cb]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.98 (耗时 5.8s)
+[INFO]-[2026-06-22 00:21:08,978]-[475512cb]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:21:08,979]-[475512cb]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:21:08,979]-[475512cb]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:21:08,979]-[475512cb]-[unified_engine.py:78]-[AnyIO worker thread]- query: 帮我查一下汪兵的资料
+[INFO]-[2026-06-22 00:21:08,979]-[475512cb]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:21:08,979]-[475512cb]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:21:08,979]-[475512cb]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='帮我查一下汪兵的资料', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:21:09,198]-[475512cb]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 0 条 (keywords=['汪兵'])
+[INFO]-[2026-06-22 00:21:09,398]-[475512cb]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 7 条
+[INFO]-[2026-06-22 00:21:10,122]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:10,138]-[475512cb]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[INFO]-[2026-06-22 00:21:10,143]-[475512cb]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 37 条档案
+[INFO]-[2026-06-22 00:21:10,143]-[475512cb]-[unified_engine.py:109]-[AnyIO worker thread]- 召回完成: 37 条档案
+[INFO]-[2026-06-22 00:21:10,143]-[475512cb]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:21:10,143]-[475512cb]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：37 条档案
+[INFO]-[2026-06-22 00:21:10,144]-[475512cb]-[rerank.py:81]-[AnyIO worker thread]- ✅ 重排序完成，输入37条，输出37条
+[INFO]-[2026-06-22 00:21:10,144]-[475512cb]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：37 条档案已排序
+[INFO]-[2026-06-22 00:21:10,144]-[475512cb]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:21:10,144]-[475512cb]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：37 条档案（发现维度）
+[INFO]-[2026-06-22 00:21:10,826]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:21,172]-[475512cb]-[rerank_group.py:267]-[AnyIO worker thread]- LLM 判断: query_type=笼统, reasoning=用户查询“帮我查一下汪兵的资料”，属于泛泛地了解人物信息，未指定具体信息点，因此为笼统查询。
+[INFO]-[2026-06-22 00:21:21,173]-[475512cb]-[rerank_group.py:268]-[AnyIO worker thread]- 发现 1 个维度
+[INFO]-[2026-06-22 00:21:21,173]-[475512cb]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 0 个维度
+[INFO]-[2026-06-22 00:21:21,173]-[475512cb]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：0 个目标维度
+[ERROR]-[2026-06-22 00:21:21,173]-[475512cb]-[rerank_group.py:183]-[AnyIO worker thread]- 聚类后无目标维度,降级为单维度兜底(召回 37 条直接作为目标维度)
+[WARNING]-[2026-06-22 00:21:21,173]-[475512cb]-[rerank_group.py:452]-[AnyIO worker thread]- LLM 聚类失败，降级为单一维度
+[INFO]-[2026-06-22 00:21:21,173]-[475512cb]-[rerank_group.py:191]-[AnyIO worker thread]-   - 相关信息: 37 条种子档案
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[unified_engine.py:122]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[unified_engine.py:124]-[AnyIO worker thread]-   - 相关信息: 37 条种子档案
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[unified_engine.py:127]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 相关信息
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[相关信息] 开始深度穷尽
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 37 条
+[INFO]-[2026-06-22 00:21:21,174]-[475512cb]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[相关信息] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:21:21,175]-[475512cb]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:21:21,175]-[475512cb]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[相关信息] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:21:21,175]-[475512cb]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[相关信息] 深度穷尽完成，共37条档案
+[INFO]-[2026-06-22 00:21:21,175]-[475512cb]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[相关信息] 深度穷尽: 种子37 → 穷尽后37 条
+[INFO]-[2026-06-22 00:21:21,175]-[475512cb]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[相关信息] 去重后: 37 条档案
+[INFO]-[2026-06-22 00:21:21,175]-[475512cb]-[drift_orchestrator.py:327]-[AnyIO worker thread]- 分批总结: 第1批,20条档案
+[INFO]-[2026-06-22 00:21:21,850]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:38,792]-[475512cb]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=所有相关档案中是否有汪兵的个人资料？ answer=76字 sources=4条
+[INFO]-[2026-06-22 00:21:38,792]-[475512cb]-[drift_orchestrator.py:327]-[AnyIO worker thread]- 分批总结: 第2批,17条档案
+[INFO]-[2026-06-22 00:21:39,419]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:51,618]-[475512cb]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=当前相关档案中是否有汪兵的资料？ answer=89字 sources=5条
+[INFO]-[2026-06-22 00:21:52,195]-[475512cb]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:21:54,701]-[475512cb]-[drift_orchestrator.py:366]-[AnyIO worker thread]- 合并2个子总结: 过滤后2个有效 最终167字
+[INFO]-[2026-06-22 00:21:54,701]-[475512cb]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[相关信息] 漂移完成: 37 条档案
+[INFO]-[2026-06-22 00:21:54,701]-[475512cb]-[unified_engine.py:132]-[AnyIO worker thread]- 漂移返回: batch_1 - 相关信息 (37条档案)
+[INFO]-[2026-06-22 00:21:54,701]-[475512cb]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=相关信息 档案=37 sources=9 is_final=True (累计耗时 51.5s)
+[INFO]-[2026-06-22 00:21:54,702]-[475512cb]-[unified_engine.py:138]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[INFO]-[2026-06-22 00:21:54,702]-[475512cb]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 51.5s
+[INFO]-[2026-06-22 00:21:54,703]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:04,204]-[60d1e880]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='帮我查一下汪兵的资料'
+[INFO]-[2026-06-22 00:26:04,212]-[60d1e880]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:26:04,796]-[60d1e880]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:26:04,798]-[60d1e880]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:26:05,222]-[60d1e880]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.427 seconds.
+[DEBUG]-[2026-06-22 00:26:05,224]-[60d1e880]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:26:06,157]-[60d1e880]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:06,159]-[60d1e880]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='帮我查一下汪兵的资料' entities={'person_name': '汪兵'} keywords=['汪兵'] vectors=1维
+[INFO]-[2026-06-22 00:26:06,747]-[60d1e880]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:09,309]-[60d1e880]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.95 (耗时 5.1s)
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[unified_engine.py:78]-[AnyIO worker thread]- query: 帮我查一下汪兵的资料
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:26:09,310]-[60d1e880]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='帮我查一下汪兵的资料', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:26:09,557]-[60d1e880]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 0 条 (keywords=['汪兵'])
+[INFO]-[2026-06-22 00:26:09,776]-[60d1e880]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 7 条
+[INFO]-[2026-06-22 00:26:10,368]-[60d1e880]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:10,379]-[60d1e880]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[WARNING]-[2026-06-22 00:26:10,380]-[60d1e880]-[breadth.py:301]-[AnyIO worker thread]- 关键词路0命中,总召回37条全为向量/全文噪音,判定为无相关档案,早退
+[INFO]-[2026-06-22 00:26:10,381]-[60d1e880]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 0 条档案
+[WARNING]-[2026-06-22 00:26:10,381]-[60d1e880]-[unified_engine.py:91]-[AnyIO worker thread]- 召回为空,返回'未找到'batch
+[ERROR]-[2026-06-22 00:26:10,392]-[60d1e880]-[search.py:144]-[AnyIO worker thread]- /search/drift 异常: No module named 'app.services.models'
+Traceback (most recent call last):
+  File "D:\AI\DocumentRag\app\api\search.py", line 94, in generate_drift_stream
+    for batch in orchestrator.orchestrate(preprocess_result, intent_result):
+  File "D:\AI\DocumentRag\app\services\search\intent_orchestrator.py", line 76, in orchestrate
+    yield from self._orchestrate_simple(preprocess_result, plan)
+  File "D:\AI\DocumentRag\app\services\search\intent_orchestrator.py", line 110, in _orchestrate_simple
+    yield from self.engine.search(
+  File "D:\AI\DocumentRag\app\services\search\unified_engine.py", line 93, in search
+    from ..models import DriftBatch, Citation
+ModuleNotFoundError: No module named 'app.services.models'
+
+[INFO]-[2026-06-22 00:26:10,395]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:46,707]-[0b2075d8]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='帮我查一下汪兵的资料'
+[INFO]-[2026-06-22 00:26:46,715]-[0b2075d8]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:26:47,394]-[0b2075d8]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:26:47,395]-[0b2075d8]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:26:47,788]-[0b2075d8]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.394 seconds.
+[DEBUG]-[2026-06-22 00:26:47,788]-[0b2075d8]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:26:48,620]-[0b2075d8]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:48,624]-[0b2075d8]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='帮我查一下汪兵的资料' entities={'person_name': '汪兵'} keywords=['汪兵'] vectors=1维
+[INFO]-[2026-06-22 00:26:49,155]-[0b2075d8]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:51,835]-[0b2075d8]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.95 (耗时 5.1s)
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[unified_engine.py:78]-[AnyIO worker thread]- query: 帮我查一下汪兵的资料
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:26:51,836]-[0b2075d8]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='帮我查一下汪兵的资料', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:26:52,075]-[0b2075d8]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 0 条 (keywords=['汪兵'])
+[INFO]-[2026-06-22 00:26:52,326]-[0b2075d8]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 7 条
+[INFO]-[2026-06-22 00:26:52,936]-[0b2075d8]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:26:52,941]-[0b2075d8]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[WARNING]-[2026-06-22 00:26:52,942]-[0b2075d8]-[breadth.py:301]-[AnyIO worker thread]- 关键词路0命中,总召回37条全为向量/全文噪音,判定为无相关档案,早退
+[INFO]-[2026-06-22 00:26:52,942]-[0b2075d8]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 0 条档案
+[WARNING]-[2026-06-22 00:26:52,942]-[0b2075d8]-[unified_engine.py:91]-[AnyIO worker thread]- 召回为空,返回'未找到'batch
+[INFO]-[2026-06-22 00:26:52,942]-[0b2075d8]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=查询结果 档案=0 sources=0 is_final=True (累计耗时 6.2s)
+[INFO]-[2026-06-22 00:26:52,943]-[0b2075d8]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 6.2s
+[INFO]-[2026-06-22 00:26:52,944]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:28:17,252]-[ce4c9254]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='帮我查一下汪兵的资料'
+[INFO]-[2026-06-22 00:28:17,259]-[ce4c9254]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:28:17,982]-[ce4c9254]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:28:17,984]-[ce4c9254]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:28:18,397]-[ce4c9254]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.415 seconds.
+[DEBUG]-[2026-06-22 00:28:18,397]-[ce4c9254]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:28:19,133]-[ce4c9254]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:28:19,135]-[ce4c9254]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='帮我查一下汪兵的资料' entities={'person_name': '汪兵'} keywords=['汪兵'] vectors=1维
+[INFO]-[2026-06-22 00:28:19,715]-[ce4c9254]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:28:21,845]-[ce4c9254]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.95 (耗时 4.6s)
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[unified_engine.py:78]-[AnyIO worker thread]- query: 帮我查一下汪兵的资料
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:28:21,846]-[ce4c9254]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='帮我查一下汪兵的资料', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:28:22,711]-[ce4c9254]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 0 条 (keywords=['汪兵'])
+[INFO]-[2026-06-22 00:28:22,953]-[ce4c9254]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 7 条
+[INFO]-[2026-06-22 00:28:23,917]-[ce4c9254]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:28:23,924]-[ce4c9254]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[WARNING]-[2026-06-22 00:28:23,925]-[ce4c9254]-[breadth.py:301]-[AnyIO worker thread]- 关键词路0命中,总召回37条全为向量/全文噪音,判定为无相关档案,早退
+[INFO]-[2026-06-22 00:28:23,925]-[ce4c9254]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 0 条档案
+[WARNING]-[2026-06-22 00:28:23,925]-[ce4c9254]-[unified_engine.py:91]-[AnyIO worker thread]- 召回为空,返回'未找到'batch
+[INFO]-[2026-06-22 00:28:23,925]-[ce4c9254]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=查询结果 档案=0 sources=0 is_final=True (累计耗时 6.7s)
+[INFO]-[2026-06-22 00:28:23,926]-[ce4c9254]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 6.7s
+[INFO]-[2026-06-22 00:28:23,928]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:29:44,809]-[44f39d26]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='查一下徐小花的信息'
+[INFO]-[2026-06-22 00:29:44,829]-[44f39d26]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:29:45,506]-[44f39d26]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:29:45,509]-[44f39d26]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:29:46,044]-[44f39d26]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.538 seconds.
+[DEBUG]-[2026-06-22 00:29:46,044]-[44f39d26]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:29:46,877]-[44f39d26]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:29:46,878]-[44f39d26]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='查一下徐小花的信息' entities={'person_name': '下徐小花'} keywords=['下徐小花', '小花'] vectors=1维
+[INFO]-[2026-06-22 00:29:47,409]-[44f39d26]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:29:50,168]-[44f39d26]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.98 (耗时 5.4s)
+[INFO]-[2026-06-22 00:29:50,169]-[44f39d26]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:29:50,170]-[44f39d26]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:29:50,170]-[44f39d26]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:29:50,170]-[44f39d26]-[unified_engine.py:78]-[AnyIO worker thread]- query: 查一下徐小花的信息
+[INFO]-[2026-06-22 00:29:50,170]-[44f39d26]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:29:50,170]-[44f39d26]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:29:50,170]-[44f39d26]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='查一下徐小花的信息', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:29:50,938]-[44f39d26]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 0 条 (keywords=['下徐小花', '小花'])
+[INFO]-[2026-06-22 00:29:52,543]-[44f39d26]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 13 条
+[INFO]-[2026-06-22 00:29:53,507]-[44f39d26]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:29:53,638]-[44f39d26]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[WARNING]-[2026-06-22 00:29:53,639]-[44f39d26]-[breadth.py:301]-[AnyIO worker thread]- 关键词路0命中,总召回39条全为向量/全文噪音,判定为无相关档案,早退
+[INFO]-[2026-06-22 00:29:53,640]-[44f39d26]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 0 条档案
+[WARNING]-[2026-06-22 00:29:53,641]-[44f39d26]-[unified_engine.py:91]-[AnyIO worker thread]- 召回为空,返回'未找到'batch
+[INFO]-[2026-06-22 00:29:53,641]-[44f39d26]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=查询结果 档案=0 sources=0 is_final=True (累计耗时 8.8s)
+[INFO]-[2026-06-22 00:29:53,641]-[44f39d26]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 8.8s
+[INFO]-[2026-06-22 00:30:08,211]-[e347cb74]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='查一下扈万泰的信息'
+[INFO]-[2026-06-22 00:30:08,214]-[e347cb74]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[INFO]-[2026-06-22 00:30:08,870]-[e347cb74]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:30:08,874]-[e347cb74]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='查一下扈万泰的信息' entities={'person_name': '扈万泰'} keywords=['扈万泰'] vectors=1维
+[INFO]-[2026-06-22 00:30:09,472]-[e347cb74]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:30:12,323]-[e347cb74]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=simple confidence=0.95 (耗时 4.1s)
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=simple
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[intent_orchestrator.py:97]-[AnyIO worker thread]- 【simple 编排】单检索单元
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[unified_engine.py:78]-[AnyIO worker thread]- query: 查一下扈万泰的信息
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:30:12,324]-[e347cb74]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='查一下扈万泰的信息', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:30:12,331]-[e347cb74]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 1 条 (keywords=['扈万泰'])
+[INFO]-[2026-06-22 00:30:12,335]-[e347cb74]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 11 条
+[INFO]-[2026-06-22 00:30:13,003]-[e347cb74]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:30:13,009]-[e347cb74]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 30 条
+[INFO]-[2026-06-22 00:30:13,015]-[e347cb74]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 38 条档案
+[INFO]-[2026-06-22 00:30:13,015]-[e347cb74]-[unified_engine.py:109]-[AnyIO worker thread]- 召回完成: 38 条档案
+[INFO]-[2026-06-22 00:30:13,015]-[e347cb74]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:30:13,015]-[e347cb74]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：38 条档案
+[INFO]-[2026-06-22 00:30:13,016]-[e347cb74]-[rerank.py:81]-[AnyIO worker thread]- ✅ 重排序完成，输入38条，输出38条
+[INFO]-[2026-06-22 00:30:13,016]-[e347cb74]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：38 条档案已排序
+[INFO]-[2026-06-22 00:30:13,016]-[e347cb74]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:30:13,016]-[e347cb74]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：38 条档案（发现维度）
+[INFO]-[2026-06-22 00:30:13,723]-[e347cb74]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:30:21,272]-[e347cb74]-[rerank_group.py:267]-[AnyIO worker thread]- LLM 判断: query_type=笼统, reasoning=用户查询'查一下扈万泰的信息'，仅询问一般信息，未指定具体方面，属于笼统查询。
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[rerank_group.py:268]-[AnyIO worker thread]- 发现 2 个维度
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 1 个维度
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：1 个目标维度
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[rerank_group.py:191]-[AnyIO worker thread]-   - 职务任免: 1 条种子档案
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[unified_engine.py:122]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[unified_engine.py:124]-[AnyIO worker thread]-   - 职务任免: 1 条种子档案
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[unified_engine.py:127]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 职务任免
+[INFO]-[2026-06-22 00:30:21,273]-[e347cb74]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[职务任免] 开始深度穷尽
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 1 条
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[职务任免] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[职务任免] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[职务任免] 深度穷尽完成，共1条档案
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[职务任免] 深度穷尽: 种子1 → 穷尽后1 条
+[INFO]-[2026-06-22 00:30:21,274]-[e347cb74]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[职务任免] 去重后: 1 条档案
+[INFO]-[2026-06-22 00:30:21,930]-[e347cb74]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:30:29,275]-[e347cb74]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=扈万泰近期被聘任为什么职务？ answer=93字 sources=5条
+[INFO]-[2026-06-22 00:30:29,275]-[e347cb74]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[职务任免] 漂移完成: 1 条档案
+[INFO]-[2026-06-22 00:30:29,275]-[e347cb74]-[unified_engine.py:132]-[AnyIO worker thread]- 漂移返回: batch_1 - 职务任免 (1条档案)
+[INFO]-[2026-06-22 00:30:29,276]-[e347cb74]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=职务任免 档案=1 sources=5 is_final=True (累计耗时 21.1s)
+[INFO]-[2026-06-22 00:30:29,278]-[e347cb74]-[unified_engine.py:138]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[INFO]-[2026-06-22 00:30:29,279]-[e347cb74]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 21.1s
+[INFO]-[2026-06-22 00:39:46,789]-[8e357419]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='查询扈万泰和蔡刚的任免信息'
+[INFO]-[2026-06-22 00:39:46,797]-[8e357419]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:39:47,337]-[8e357419]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:39:47,339]-[8e357419]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:39:47,798]-[8e357419]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.461 seconds.
+[DEBUG]-[2026-06-22 00:39:47,798]-[8e357419]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:39:48,666]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:39:48,668]-[8e357419]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='查询扈万泰和蔡刚的任免信息' entities={'doc_type': '任免', 'person_name': '扈万', 'person_names': ['扈万', '蔡刚']} keywords=['扈万', '泰和', '蔡刚', '任免'] vectors=1维
+[INFO]-[2026-06-22 00:39:49,240]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:39:56,965]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:40:03,743]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:40:10,618]-[8e357419]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=parallel confidence=0.90 (耗时 23.8s)
+[INFO]-[2026-06-22 00:40:10,619]-[8e357419]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=parallel
+[INFO]-[2026-06-22 00:40:10,619]-[8e357419]-[intent_orchestrator.py:208]-[AnyIO worker thread]- 【parallel 编排】并发执行 + 交错漂移
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[intent_orchestrator.py:215]-[AnyIO worker thread]- 检测到 1 个并行分支
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[intent_orchestrator.py:222]-[AnyIO worker thread]- 分支 A: 查询扈万泰和蔡刚的任免信息
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[unified_engine.py:78]-[AnyIO worker thread]- query: 查询扈万泰和蔡刚的任免信息
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:40:10,620]-[8e357419]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='查询扈万泰和蔡刚的任免信息', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:40:10,999]-[8e357419]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 1 条 (keywords=['扈万', '泰和', '蔡刚', '任免'])
+[INFO]-[2026-06-22 00:40:11,215]-[8e357419]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 1 条
+[INFO]-[2026-06-22 00:40:11,954]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:40:12,802]-[8e357419]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 1 条
+[INFO]-[2026-06-22 00:40:12,805]-[8e357419]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 1 条档案
+[INFO]-[2026-06-22 00:40:12,805]-[8e357419]-[unified_engine.py:109]-[AnyIO worker thread]- 召回完成: 1 条档案
+[INFO]-[2026-06-22 00:40:12,805]-[8e357419]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:40:12,805]-[8e357419]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：1 条档案
+[INFO]-[2026-06-22 00:40:12,805]-[8e357419]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：1 条档案已排序
+[INFO]-[2026-06-22 00:40:12,805]-[8e357419]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:40:12,806]-[8e357419]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：1 条档案（发现维度）
+[INFO]-[2026-06-22 00:40:13,347]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:40:25,453]-[8e357419]-[rerank_group.py:267]-[AnyIO worker thread]- LLM 判断: query_type=明确, reasoning=用户明确查询扈万泰和蔡刚两人的任免信息，涉及具体人物和明确信息类型，属于明确查询。因查询包含多个人物，按规则每个人物单独一个维度。
+[INFO]-[2026-06-22 00:40:25,453]-[8e357419]-[rerank_group.py:268]-[AnyIO worker thread]- 发现 2 个维度
+[WARNING]-[2026-06-22 00:40:25,454]-[8e357419]-[rerank_group.py:378]-[AnyIO worker thread]- 维度 蔡刚任免信息 没有种子档案，跳过 (LLM返回doc_ids=[] 均不在召回集内)
+[INFO]-[2026-06-22 00:40:25,454]-[8e357419]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 1 个维度
+[INFO]-[2026-06-22 00:40:25,454]-[8e357419]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：1 个目标维度
+[INFO]-[2026-06-22 00:40:25,454]-[8e357419]-[rerank_group.py:191]-[AnyIO worker thread]-   - 扈万泰任免信息: 1 条种子档案
+[INFO]-[2026-06-22 00:40:25,454]-[8e357419]-[unified_engine.py:122]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:40:25,454]-[8e357419]-[unified_engine.py:124]-[AnyIO worker thread]-   - 扈万泰任免信息: 1 条种子档案
+[INFO]-[2026-06-22 00:40:25,454]-[8e357419]-[unified_engine.py:127]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:40:25,455]-[8e357419]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 扈万泰任免信息
+[INFO]-[2026-06-22 00:40:25,455]-[8e357419]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[扈万泰任免信息] 开始深度穷尽
+[INFO]-[2026-06-22 00:40:25,455]-[8e357419]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 1 条
+[INFO]-[2026-06-22 00:40:25,455]-[8e357419]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[扈万泰任免信息] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:40:25,455]-[8e357419]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:40:25,455]-[8e357419]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[扈万泰任免信息] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:40:25,456]-[8e357419]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[扈万泰任免信息] 深度穷尽完成，共1条档案
+[INFO]-[2026-06-22 00:40:25,456]-[8e357419]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[扈万泰任免信息] 深度穷尽: 种子1 → 穷尽后1 条
+[INFO]-[2026-06-22 00:40:25,456]-[8e357419]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[扈万泰任免信息] 去重后: 1 条档案
+[INFO]-[2026-06-22 00:40:25,996]-[8e357419]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:40:32,975]-[8e357419]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=扈万泰最近的任免情况是什么？ answer=77字 sources=4条
+[INFO]-[2026-06-22 00:40:32,975]-[8e357419]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[扈万泰任免信息] 漂移完成: 1 条档案
+[INFO]-[2026-06-22 00:40:32,975]-[8e357419]-[unified_engine.py:132]-[AnyIO worker thread]- 漂移返回: batch_1 - 扈万泰任免信息 (1条档案)
+[INFO]-[2026-06-22 00:40:32,976]-[8e357419]-[unified_engine.py:138]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[INFO]-[2026-06-22 00:40:32,976]-[8e357419]-[intent_orchestrator.py:261]-[AnyIO worker thread]- 并行漂移: A-扈万泰任免信息 (1条)
+[INFO]-[2026-06-22 00:40:32,976]-[8e357419]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=A-扈万泰任免信息 档案=1 sources=4 is_final=True (累计耗时 46.2s)
+[INFO]-[2026-06-22 00:40:32,976]-[8e357419]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 46.2s
+[INFO]-[2026-06-22 00:40:32,980]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:43:47,304]-[b2079f55]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='查询扈万泰和蔡刚的任免信息'
+[INFO]-[2026-06-22 00:43:47,310]-[b2079f55]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:43:47,879]-[b2079f55]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:43:47,880]-[b2079f55]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:43:48,321]-[b2079f55]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.442 seconds.
+[DEBUG]-[2026-06-22 00:43:48,322]-[b2079f55]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:43:48,984]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:43:48,987]-[b2079f55]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='查询扈万泰和蔡刚的任免信息' entities={'doc_type': '任免', 'person_name': '扈万', 'person_names': ['扈万', '蔡刚']} keywords=['扈万', '泰和', '蔡刚', '任免'] vectors=1维
+[INFO]-[2026-06-22 00:43:49,622]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:43:56,527]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:44:04,802]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:44:10,451]-[b2079f55]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=parallel confidence=0.90 (耗时 23.1s)
+[INFO]-[2026-06-22 00:44:10,453]-[b2079f55]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=parallel
+[INFO]-[2026-06-22 00:44:10,453]-[b2079f55]-[intent_orchestrator.py:208]-[AnyIO worker thread]- 【parallel 编排】并发执行 + 交错漂移
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[intent_orchestrator.py:215]-[AnyIO worker thread]- 检测到 1 个并行分支
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[intent_orchestrator.py:222]-[AnyIO worker thread]- 分支 A: 查询扈万泰和蔡刚的任免信息
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[unified_engine.py:78]-[AnyIO worker thread]- query: 查询扈万泰和蔡刚的任免信息
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:44:10,454]-[b2079f55]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='查询扈万泰和蔡刚的任免信息', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:44:10,923]-[b2079f55]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 1 条 (keywords=['扈万', '泰和', '蔡刚', '任免'])
+[INFO]-[2026-06-22 00:44:11,140]-[b2079f55]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 1 条
+[INFO]-[2026-06-22 00:44:11,936]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:44:11,944]-[b2079f55]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 1 条
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 1 条档案
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[unified_engine.py:109]-[AnyIO worker thread]- 召回完成: 1 条档案
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：1 条档案
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：1 条档案已排序
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:44:11,946]-[b2079f55]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：1 条档案（发现维度）
+[INFO]-[2026-06-22 00:44:12,532]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[rerank_group.py:267]-[AnyIO worker thread]- LLM 判断: query_type=明确, reasoning=查询'扈万泰和蔡刚的任免信息'，包含两个具体人物'扈万泰'和'蔡刚'，指向明确的任免信息，属于多人物明确查询。
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[rerank_group.py:268]-[AnyIO worker thread]- 发现 2 个维度
+[WARNING]-[2026-06-22 00:44:16,615]-[b2079f55]-[rerank_group.py:378]-[AnyIO worker thread]- 维度 蔡刚任免 没有种子档案，跳过 (LLM返回doc_ids=[] 均不在召回集内)
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 1 个维度
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：1 个目标维度
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[rerank_group.py:191]-[AnyIO worker thread]-   - 扈万泰任免: 1 条种子档案
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[unified_engine.py:122]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:44:16,615]-[b2079f55]-[unified_engine.py:124]-[AnyIO worker thread]-   - 扈万泰任免: 1 条种子档案
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[unified_engine.py:127]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 扈万泰任免
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[扈万泰任免] 开始深度穷尽
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 1 条
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[扈万泰任免] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[扈万泰任免] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[扈万泰任免] 深度穷尽完成，共1条档案
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[扈万泰任免] 深度穷尽: 种子1 → 穷尽后1 条
+[INFO]-[2026-06-22 00:44:16,616]-[b2079f55]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[扈万泰任免] 去重后: 1 条档案
+[INFO]-[2026-06-22 00:44:17,269]-[b2079f55]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:44:29,009]-[b2079f55]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=扈万泰最近被聘任为什么职务？ answer=52字 sources=3条
+[INFO]-[2026-06-22 00:44:29,009]-[b2079f55]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[扈万泰任免] 漂移完成: 1 条档案
+[INFO]-[2026-06-22 00:44:29,009]-[b2079f55]-[unified_engine.py:132]-[AnyIO worker thread]- 漂移返回: batch_1 - 扈万泰任免 (1条档案)
+[INFO]-[2026-06-22 00:44:29,009]-[b2079f55]-[unified_engine.py:138]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[ERROR]-[2026-06-22 00:44:29,017]-[b2079f55]-[search.py:144]-[AnyIO worker thread]- /search/drift 异常: cannot access local variable 'DriftBatch' where it is not associated with a value
+Traceback (most recent call last):
+  File "D:\AI\DocumentRag\app\api\search.py", line 94, in generate_drift_stream
+    for batch in orchestrator.orchestrate(preprocess_result, intent_result):
+  File "D:\AI\DocumentRag\app\services\search\intent_orchestrator.py", line 80, in orchestrate
+    yield from self._orchestrate_parallel(preprocess_result, plan)
+  File "D:\AI\DocumentRag\app\services\search\intent_orchestrator.py", line 261, in _orchestrate_parallel
+    new_batch = DriftBatch(
+                ^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'DriftBatch' where it is not associated with a value
+
+[INFO]-[2026-06-22 00:44:29,025]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:46:46,802]-[f7d2c8c6]-[search.py:62]-[AnyIO worker thread]- ========== /search/drift 开始 ========== query='查询扈万泰和蔡刚的任免信息'
+[INFO]-[2026-06-22 00:46:46,818]-[f7d2c8c6]-[query_preprocess.py:68]-[AnyIO worker thread]- ✅ 加载同义词配置: D:\AI\DocumentRag\config\synonyms.json
+[DEBUG]-[2026-06-22 00:46:47,576]-[f7d2c8c6]-[__init__.py:113]-[AnyIO worker thread]- Building prefix dict from the default dictionary ...
+[DEBUG]-[2026-06-22 00:46:47,578]-[f7d2c8c6]-[__init__.py:132]-[AnyIO worker thread]- Loading model from cache C:\Users\BINGWA~1\AppData\Local\Temp\jieba.cache
+[DEBUG]-[2026-06-22 00:46:48,039]-[f7d2c8c6]-[__init__.py:164]-[AnyIO worker thread]- Loading model cost 0.464 seconds.
+[DEBUG]-[2026-06-22 00:46:48,039]-[f7d2c8c6]-[__init__.py:166]-[AnyIO worker thread]- Prefix dict has been built successfully.
+[INFO]-[2026-06-22 00:46:49,063]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:46:49,065]-[f7d2c8c6]-[search.py:70]-[AnyIO worker thread]- 【预处理】processed_query='查询扈万泰和蔡刚的任免信息' entities={'doc_type': '任免', 'person_name': '扈万', 'person_names': ['扈万', '蔡刚']} keywords=['扈万', '泰和', '蔡刚', '任免'] vectors=1维
+[INFO]-[2026-06-22 00:46:49,679]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:46:56,560]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:47:05,024]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:47:11,704]-[f7d2c8c6]-[search.py:82]-[AnyIO worker thread]- 【意图】intent=parallel confidence=0.90 (耗时 24.9s)
+[INFO]-[2026-06-22 00:47:11,706]-[f7d2c8c6]-[intent_orchestrator.py:73]-[AnyIO worker thread]- 意图编排: intent=parallel
+[INFO]-[2026-06-22 00:47:11,706]-[f7d2c8c6]-[intent_orchestrator.py:210]-[AnyIO worker thread]- 【parallel 编排】并发执行 + 交错漂移
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[intent_orchestrator.py:217]-[AnyIO worker thread]- 检测到 1 个并行分支
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[intent_orchestrator.py:224]-[AnyIO worker thread]- 分支 A: 查询扈万泰和蔡刚的任免信息
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[unified_engine.py:77]-[AnyIO worker thread]- ========== 统一检索引擎启动 ==========
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[unified_engine.py:78]-[AnyIO worker thread]- query: 查询扈万泰和蔡刚的任免信息
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[unified_engine.py:79]-[AnyIO worker thread]- intent: simple
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[unified_engine.py:82]-[AnyIO worker thread]- 【阶段2】召回
+[INFO]-[2026-06-22 00:47:11,707]-[f7d2c8c6]-[broad_recall.py:68]-[AnyIO worker thread]- 广泛召回开始: query='查询扈万泰和蔡刚的任免信息', intent=simple, top_k=100
+[INFO]-[2026-06-22 00:47:12,153]-[f7d2c8c6]-[breadth.py:337]-[AnyIO worker thread]- [召回·关键词] 命中 1 条 (keywords=['扈万', '泰和', '蔡刚', '任免'])
+[INFO]-[2026-06-22 00:47:12,342]-[f7d2c8c6]-[breadth.py:325]-[AnyIO worker thread]- [召回·全文] 命中 1 条
+[INFO]-[2026-06-22 00:47:13,036]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:47:13,043]-[f7d2c8c6]-[breadth.py:346]-[AnyIO worker thread]- [召回·向量] 命中 1 条
+[INFO]-[2026-06-22 00:47:13,045]-[f7d2c8c6]-[broad_recall.py:97]-[AnyIO worker thread]- 广泛召回完成: 召回 1 条档案
+[INFO]-[2026-06-22 00:47:13,046]-[f7d2c8c6]-[unified_engine.py:109]-[AnyIO worker thread]- 召回完成: 1 条档案
+[INFO]-[2026-06-22 00:47:13,046]-[f7d2c8c6]-[unified_engine.py:112]-[AnyIO worker thread]- 【阶段3】重排+分组+目标判定
+[INFO]-[2026-06-22 00:47:13,046]-[f7d2c8c6]-[rerank_group.py:167]-[AnyIO worker thread]- 开始重排：1 条档案
+[INFO]-[2026-06-22 00:47:13,046]-[f7d2c8c6]-[rerank_group.py:169]-[AnyIO worker thread]- 重排完成：1 条档案已排序
+[INFO]-[2026-06-22 00:47:13,046]-[f7d2c8c6]-[rerank_group.py:172]-[AnyIO worker thread]- 开始分组（分批聚类）
+[INFO]-[2026-06-22 00:47:13,046]-[f7d2c8c6]-[rerank_group.py:213]-[AnyIO worker thread]- 第1批聚类：1 条档案（发现维度）
+[INFO]-[2026-06-22 00:47:13,630]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:47:18,462]-[f7d2c8c6]-[rerank_group.py:267]-[AnyIO worker thread]- LLM 判断: query_type=明确, reasoning=查询包含明确信息点“任免信息”，并涉及两个具体人物“扈万泰”和“蔡刚”
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[rerank_group.py:268]-[AnyIO worker thread]- 发现 2 个维度
+[WARNING]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[rerank_group.py:378]-[AnyIO worker thread]- 维度 蔡刚任免信息 没有种子档案，跳过 (LLM返回doc_ids=[] 均不在召回集内)
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[rerank_group.py:174]-[AnyIO worker thread]- 分组完成：发现 1 个维度
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[rerank_group.py:178]-[AnyIO worker thread]- 目标判定完成：1 个目标维度
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[rerank_group.py:191]-[AnyIO worker thread]-   - 扈万泰任免信息: 1 条种子档案
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[unified_engine.py:122]-[AnyIO worker thread]- 发现 1 个目标维度
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[unified_engine.py:124]-[AnyIO worker thread]-   - 扈万泰任免信息: 1 条种子档案
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[unified_engine.py:127]-[AnyIO worker thread]- 【阶段4+5】深度穷尽+信息漂移
+[INFO]-[2026-06-22 00:47:18,463]-[f7d2c8c6]-[drift_orchestrator.py:130]-[AnyIO worker thread]- 开始处理维度1/1: 扈万泰任免信息
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[depth_exhaust.py:114]-[AnyIO worker thread]- 维度[扈万泰任免信息] 开始深度穷尽
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[depth_exhaust.py:115]-[AnyIO worker thread]-   种子档案: 1 条
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[depth_exhaust.py:124]-[AnyIO worker thread]- 维度[扈万泰任免信息] 第1轮深度挖掘
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[depth_exhaust.py:215]-[AnyIO worker thread]- 提取线索(仅rm字段): 0个 - []
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[depth_exhaust.py:129]-[AnyIO worker thread]- 维度[扈万泰任免信息] 无法抽取更多线索，停止
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[depth_exhaust.py:171]-[AnyIO worker thread]- 维度[扈万泰任免信息] 深度穷尽完成，共1条档案
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[drift_orchestrator.py:137]-[AnyIO worker thread]- 维度[扈万泰任免信息] 深度穷尽: 种子1 → 穷尽后1 条
+[INFO]-[2026-06-22 00:47:18,464]-[f7d2c8c6]-[drift_orchestrator.py:150]-[AnyIO worker thread]- 维度[扈万泰任免信息] 去重后: 1 条档案
+[INFO]-[2026-06-22 00:47:19,028]-[f7d2c8c6]-[_client.py:1026]-[AnyIO worker thread]- HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+[INFO]-[2026-06-22 00:47:26,811]-[f7d2c8c6]-[drift_orchestrator.py:287]-[AnyIO worker thread]- LLM 总结完成: question=扈万泰最新的任免情况是什么？ answer=92字 sources=4条
+[INFO]-[2026-06-22 00:47:26,811]-[f7d2c8c6]-[drift_orchestrator.py:179]-[AnyIO worker thread]- 维度[扈万泰任免信息] 漂移完成: 1 条档案
+[INFO]-[2026-06-22 00:47:26,811]-[f7d2c8c6]-[unified_engine.py:132]-[AnyIO worker thread]- 漂移返回: batch_1 - 扈万泰任免信息 (1条档案)
+[INFO]-[2026-06-22 00:47:26,812]-[f7d2c8c6]-[unified_engine.py:138]-[AnyIO worker thread]- ========== 统一检索引擎完成 ==========
+[INFO]-[2026-06-22 00:47:26,812]-[f7d2c8c6]-[intent_orchestrator.py:281]-[AnyIO worker thread]- 并行漂移: A-扈万泰任免信息 (1条)
+[INFO]-[2026-06-22 00:47:26,812]-[f7d2c8c6]-[search.py:96]-[AnyIO worker thread]- 【漂移batch#1】维度=A-扈万泰任免信息 档案=1 sources=4 is_final=True (累计耗时 40.0s)
+[INFO]-[2026-06-22 00:47:26,813]-[f7d2c8c6]-[search.py:135]-[AnyIO worker thread]- ========== /search/drift 完成 ========== 共 1 个维度batch 总耗时 40.0s
+[INFO]-[2026-06-22 00:47:26,818]-[-]-[_client.py:1026]-[MainThread]- HTTP Request: POST http://testserver/api/search/drift "HTTP/1.1 200 OK"
